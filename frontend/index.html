@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart CX AI — Atendimento Inteligente</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Smart CX AI</h1>
+      <p>Plataforma de Atendimento com IA Generativa</p>
+    </header>
+
+    <section class="card">
+      <h2>Abrir novo ticket</h2>
+      <form id="ticket-form">
+        <label for="cliente">Nome do Cliente</label>
+        <input type="text" id="cliente" placeholder="Ex.: Maria Silva" required />
+
+        <label for="mensagem">Mensagem / Dúvida</label>
+        <textarea id="mensagem" rows="4" placeholder="Descreva o problema ou solicitação..." required></textarea>
+
+        <button type="submit">Enviar Ticket</button>
+      </form>
+      <p id="status-msg"></p>
+    </section>
+
+    <section class="card">
+      <h2>Tickets Recentes</h2>
+      <div id="tickets-list">
+        <p class="empty">Nenhum ticket registrado ainda.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
