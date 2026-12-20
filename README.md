@@ -1,17 +1,28 @@
-# SmartCX AI
+# Smart CX AI
 
-Protótipo de plataforma de atendimento ao cliente (CX) com triagem e sugestão de resposta via IA Generativa, estruturado em microsserviços para portfólio (foco em vaga Full Stack Júnior / IA).
+Plataforma de atendimento com IA generativa composta por frontend web, API Gateway em Node.js e serviço de IA em Python (Flask) integrado ao Gemini, com base preparada para evolução enterprise (Oracle Database, Elasticsearch e Kubernetes).
 
-## Arquitetura atual (versão de commit)
+## Demonstração
 
-```text
-[Frontend: HTML/CSS/JS]
-         |
-         v  HTTP (REST)
-[backend-node: Express :3000] ---> [Memória temporária (em evolução p/ Oracle + Elasticsearch)]
-         |
-         v  POST /analyze
-[ai-service-python: Flask :5000] ---> [Gemini API]
+| Tela / Fluxo | Captura |
+| :--- | :--- |
+| Interface e análise de ticket | ![Demo 1](assets/demo1.png) |
+| Ambiente e serviços em execução | ![Demo 2](assets/demo2.png) |
+
+## Arquitetura atual
+
+- `frontend/`: interface web (`index.html`, `app.js`, `style.css`).
+- `backend-node/`: API Gateway em Node.js, abstração de repositórios (`repositories/`) e integração assíncrona com Elasticsearch (`services/elasticIndexer.js`).
+- `ai-service-python/`: serviço Flask (`/health` e `/analyze`) com `gemini-3.5-flash-lite`.
+- `database/oracle/`: DDL inicial (`init_tickets.sql`).
+- `k8s/`: manifestos de deployment, serviço e configuração.
+- `docker-compose.yml` e `docker-compose.enterprise.yml`: orquestração local e perfil enterprise.
+
+## Como rodar localmente
+
+1. Configure as variáveis de ambiente em `ai-service-python/.env` (não versionar).
+2. Suba o serviço Python (`python app.py` no ambiente virtual) e o gateway Node (`node server.js`).
+3. Abra o frontend e envie um ticket para validar sentimento e sugestão da IA.
 
 
 Em desenvolvimento versão 0.1
