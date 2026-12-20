@@ -7,7 +7,7 @@ Plataforma de atendimento com IA generativa composta por frontend web, API Gatew
 | Tela / Fluxo | Captura |
 | :--- | :--- |
 | Interface e análise de ticket | ![Demo 1](assets/demo1.png) |
-| Ambiente e serviços em execução | ![Demo 2](assets/demo2.png) |
+| Resposta da IA ao texto do cliente | ![Demo 2](assets/demo2.png) |
 
 ## Arquitetura atual
 
